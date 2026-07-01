@@ -1,0 +1,60 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #07100f;
+  color: #eefcf8;
+}
+
+.light body,
+html.light body {
+  background: #f6f8f4;
+  color: #111827;
+}
+
+.mesh {
+  background:
+    radial-gradient(circle at 18% 18%, rgba(45, 212, 191, 0.22), transparent 28%),
+    radial-gradient(circle at 78% 14%, rgba(250, 204, 21, 0.12), transparent 24%),
+    radial-gradient(circle at 50% 92%, rgba(16, 185, 129, 0.14), transparent 30%),
+    linear-gradient(135deg, #061312 0%, #10201d 46%, #10170f 100%);
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(18px);
+}
+
+.light .glass {
+  background: rgba(255, 255, 255, 0.76);
+  border-color: rgba(17, 24, 39, 0.08);
+}
+
+.section {
+  @apply mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 lg:px-8;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-md bg-teal-300 px-4 py-2.5 font-semibold text-slate-950 shadow-glow transition hover:-translate-y-0.5 hover:bg-teal-200;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 rounded-md border border-white/15 bg-white/5 px-4 py-2.5 font-semibold transition hover:-translate-y-0.5 hover:border-teal-300 hover:text-teal-200;
+}
+
+.input {
+  @apply w-full rounded-md border border-white/10 bg-white/10 px-3 py-2 text-sm outline-none transition placeholder:text-slate-400 focus:border-teal-300;
+}
