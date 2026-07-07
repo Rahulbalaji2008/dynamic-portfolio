@@ -5,6 +5,7 @@ import ResumeDownload from '../components/ResumeDownload.jsx';
 import Loader from '../components/Loader.jsx';
 import { api } from '../services/api.js';
 import { useApi } from '../hooks/useApi.js';
+import { assetUrl } from '../utils/assetUrl.js';
 
 const MotionDiv = motion.div;
 
@@ -41,7 +42,7 @@ export default function Home() {
         <div className="absolute -right-4 bottom-16 h-28 w-28 rounded-md border border-amber-200/20 bg-amber-200/10 blur-sm" />
         <div className="glass relative overflow-hidden rounded-lg p-3 shadow-glow">
           <div className="rounded-md bg-gradient-to-br from-teal-300/30 via-white/10 to-amber-200/20 p-2">
-            <img className="mx-auto aspect-[3/4] max-h-[520px] w-full rounded-md object-cover object-top shadow-2xl" src={profile?.photo} alt={profile?.name} />
+            <img className="mx-auto aspect-[3/4] max-h-[520px] w-full rounded-md object-cover object-top shadow-2xl" src={assetUrl(profile?.photo)} alt={profile?.name} />
           </div>
           <div className="mt-3 flex items-center justify-between rounded-md border border-white/10 bg-slate-950/45 px-4 py-3">
             <div>

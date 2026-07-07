@@ -4,6 +4,7 @@ import EmptyState from '../components/EmptyState.jsx';
 import Loader from '../components/Loader.jsx';
 import { api } from '../services/api.js';
 import { useApi } from '../hooks/useApi.js';
+import { assetUrl } from '../utils/assetUrl.js';
 
 export default function Projects() {
   const [query, setQuery] = useState('');
@@ -44,7 +45,7 @@ export default function Projects() {
 function ProjectCard({ project }) {
   return (
     <article className="glass overflow-hidden rounded-lg">
-      <img className="h-52 w-full object-cover" src={project.image} alt={project.title} loading="lazy" />
+      <img className="h-52 w-full object-cover" src={assetUrl(project.image)} alt={project.title} loading="lazy" />
       <div className="p-5">
         <div className="flex items-center justify-between gap-3"><h2 className="text-xl font-semibold">{project.title}</h2>{project.featured && <span className="rounded-md bg-amber-300 px-2 py-1 text-xs font-bold text-slate-950">Featured</span>}</div>
         <p className="mt-3 min-h-20 text-sm leading-6 text-slate-300 light:text-slate-700">{project.description}</p>

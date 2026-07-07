@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import Loader from '../components/Loader.jsx';
 import { api } from '../services/api.js';
 import { useApi } from '../hooks/useApi.js';
+import { assetUrl } from '../utils/assetUrl.js';
 
 const MotionImg = motion.img;
 
@@ -12,7 +13,7 @@ export default function About() {
   return (
     <section className="section">
       <div className="grid gap-8 lg:grid-cols-[.75fr_1.25fr]">
-        <MotionImg initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="h-full max-h-[620px] w-full rounded-lg object-cover" src={profile?.photo} alt={profile?.name} />
+        <MotionImg initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="h-full max-h-[620px] w-full rounded-lg object-cover" src={assetUrl(profile?.photo)} alt={profile?.name} />
         <div>
           <p className="text-sm font-semibold uppercase tracking-wide text-teal-200">About Me</p>
           <h1 className="mt-3 text-4xl font-bold">{profile?.name}</h1>

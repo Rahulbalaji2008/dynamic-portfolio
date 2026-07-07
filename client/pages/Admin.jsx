@@ -4,6 +4,7 @@ import toast from 'react-hot-toast';
 import ResumeDownload from '../components/ResumeDownload.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { api } from '../services/api.js';
+import { assetUrl } from '../utils/assetUrl.js';
 
 const blankProject = { title: '', description: '', image: '', technologies: '', githubUrl: '', liveUrl: '', category: '', featured: false, date: '' };
 const blankSkill = { name: '', icon: 'Code', category: 'Frontend', percentage: 70 };
@@ -138,8 +139,7 @@ function ImageField({ label, value, onChange }) {
     if (!file) return;
     try {
       const data = await api.uploadImage(file);
-      const base = import.meta.env.VITE_API_URL?.replace('/api', '') || 'http://localhost:5000';
-      onChange(`${base}${data.url}`);
+      onChange(data.url);
       toast.success('Image uploaded');
     } catch (error) {
       toast.error(error.message || 'Upload failed');
@@ -156,7 +156,7 @@ function ImageField({ label, value, onChange }) {
           <input className="hidden" type="file" accept="image/png,image/jpeg,image/jpg,image/webp" onChange={(e) => upload(e.target.files?.[0])} />
         </label>
       </div>
-      {value && <img className="mt-3 h-24 w-24 rounded-md object-cover" src={value} alt={label} />}
+      {value && <img className="mt-3 h-24 w-24 rounded-md object-cover" src={assetUrl(value)} alt={label} />}
     </div>
   );
 }
