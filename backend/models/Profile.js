@@ -4,7 +4,6 @@ const listItem = { type: String, trim: true };
 
 const profileSchema = new mongoose.Schema(
   {
-    photo: String,
     name: { type: String, required: true, trim: true },
     title: String,
     degree: String,

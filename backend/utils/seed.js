@@ -9,7 +9,6 @@ import Skill from '../models/Skill.js';
 import Settings from '../models/Settings.js';
 
 const profile = {
-  photo: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=80',
   name: 'Rahul A B',
   title: 'Full Stack Developer',
   degree: 'Bachelor of Engineering',

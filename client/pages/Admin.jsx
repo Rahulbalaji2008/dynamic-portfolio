@@ -165,7 +165,6 @@ function ProfileForm({ profile, setProfile }) {
   const set = (key, value) => setProfile({ ...profile, [key]: value });
   return (
     <div className="grid gap-4 md:grid-cols-2">
-      <ImageField label="Photo" value={profile.photo} onChange={(v) => set('photo', v)} />
       {['name', 'title', 'degree', 'college', 'department', 'cgpa', 'github', 'linkedin', 'email', 'phone', 'address', 'portfolioUrl'].map((key) => <Field key={key} label={label(key)} value={profile[key]} onChange={(v) => set(key, v)} />)}
       <Field label="Short Introduction" value={profile.shortIntro} onChange={(v) => set('shortIntro', v)} textarea />
       <Field label="About" value={profile.about} onChange={(v) => set('about', v)} textarea />
